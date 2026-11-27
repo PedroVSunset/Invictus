@@ -1,7 +1,7 @@
 {
   "name": "invicto",
   "version": "1.1.0",
-  "description": "INVICTO Performance System com módulo Social/Firebase",
+  "description": "INVICTO Performance System com m\u00f3dulo Social/Firebase",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -9,12 +9,14 @@
     "dist:portable": "electron-builder --win portable",
     "android:prepare": "node android-prepare.js",
     "android:sync": "npm run android:prepare && npx cap sync android",
-    "android:open": "npx cap open android"
+    "android:open": "npx cap open android",
+    "android:assets": "npx capacitor-assets generate --android"
   },
   "devDependencies": {
     "electron": "^33.0.0",
     "electron-builder": "^25.0.0",
-    "@capacitor/cli": "^7.4.3"
+    "@capacitor/cli": "^7.4.3",
+    "@capacitor/assets": "^3.0.5"
   },
   "build": {
     "appId": "local.invicto.app",
