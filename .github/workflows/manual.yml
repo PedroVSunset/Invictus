@@ -29,10 +29,17 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Install Capacitor Android
+        run: |
+          CORE_VERSION=$(node -p "require('./node_modules/@capacitor/core/package.json').version")
+          CORE_MAJOR=$(echo "$CORE_VERSION" | cut -d. -f1)
+
+          npm install @capacitor/android@"$CORE_MAJOR" @capacitor/cli@"$CORE_MAJOR"
+
       - name: Build web app
         run: npm run build --if-present
 
-      - name: Check Capacitor Android
+      - name: Add Android platform if missing
         run: |
           if [ ! -d "android" ]; then
             npx cap add android
