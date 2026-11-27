@@ -705,9 +705,13 @@ button.nx2-ic[data-a]{cursor:pointer;outline:2px dashed color-mix(in srgb,var(--
 .social-progress{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin:5px 0}.social-progress i{display:block;height:100%;background:var(--ac)}
 .social-alert{padding:10px;border:1px dashed var(--bd);border-radius:10px;color:var(--mut);font-size:13px}
 @media(max-width:700px){.social-grid{grid-template-columns:1fr}.social-head{align-items:flex-start}}
+/* Corrige a tela de autenticação e oculta a navegação enquanto o login está aberto */
+body:has(#inv-auth-gate:not([hidden])) .tabs{display:none!important}
+body:has(#inv-auth-gate:not([hidden])) main{margin-left:0!important;width:100%!important}
 /* Tela inicial de autenticação INVICTO */
 #inv-auth-gate{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 20%,#32165b 0%,#10091b 48%,#07050c 100%);color:#f4edff;font-family:inherit}
 #inv-auth-gate[hidden]{display:none!important}
+#inv-auth-gate:not([hidden]){display:flex!important}
 .inv-auth-card{width:min(440px,100%);border:1px solid #7540b8;border-radius:24px;background:rgba(20,11,35,.94);box-shadow:0 0 45px #6c32b744;padding:26px;max-height:92vh;overflow:auto}
 .inv-auth-brand{text-align:center;margin-bottom:22px}.inv-auth-brand img{width:82px;height:82px;object-fit:contain;border-radius:20px;filter:drop-shadow(0 0 15px #933fff88)}.inv-auth-brand h1{letter-spacing:7px;margin:10px 0 2px}.inv-auth-brand p{color:#9d88bd;font-size:11px;letter-spacing:3px;margin:0}
 .inv-auth-card h2{text-align:center;margin:10px 0 6px}.inv-auth-sub{text-align:center;color:#a996c7;font-size:13px;margin:0 0 18px}
