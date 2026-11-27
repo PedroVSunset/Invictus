@@ -36,6 +36,22 @@ jobs:
 
           npm install @capacitor/android@"$CORE_MAJOR" @capacitor/cli@"$CORE_MAJOR"
 
+      - name: Prepare web assets
+        run: |
+          mkdir -p www
+
+          cp index.html www/
+
+          for file in *.js; do
+            if [ -f "$file" ]; then
+              cp "$file" www/
+            fi
+          done
+
+          if [ -d "assets" ]; then
+            cp -R assets www/assets
+          fi
+
       - name: Build web app
         run: npm run build --if-present
 
