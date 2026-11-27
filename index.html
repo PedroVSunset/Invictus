@@ -2724,8 +2724,6 @@ $("v9").onclick=function(e){
   if(d.cl){S.claim[d.cl]=+d.x;toast("+"+d.x+" XP!");save();dash();wg();return}
   if(d.go){tab(+d.go);return}
   if(d.ds){
-    var td=iso(new Date());cur=td;$("date").value=td;
-    if(d.ds==="rot"){rsel=(new Date()).getDay();tab(4);return}
     if(d.ds==="free"){
       try {
         if(!window.__invictusFreeAudio) window.__invictusFreeAudio = new Audio("testemp3.mp3");
@@ -2734,6 +2732,8 @@ $("v9").onclick=function(e){
         window.__invictusFreeAudio.play().catch(function(err){console.warn("Áudio de treino livre:",err);});
       } catch(err) { console.warn("Não foi possível reproduzir o áudio:",err); }
     }
+    var td=iso(new Date());cur=td;$("date").value=td;
+    if(d.ds==="rot"){rsel=(new Date()).getDay();tab(4);return}
     if(d.ds==="start"&&!(S.days[td]||[]).length)loadRoutine(td);
     if((d.ds==="start"||d.ds==="free")&&!S.wk)wtAct("start");
     save();tab(1);
