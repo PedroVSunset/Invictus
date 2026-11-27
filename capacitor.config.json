@@ -1,0 +1,8 @@
+{
+  "appId": "com.invicto.app",
+  "appName": "INVICTO",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
