@@ -1,0 +1,73 @@
+INVICTO - PERFORMANCE SYSTEM (WINDOWS)
+
+=== SEM INSTALAR NADA: ATALHO COM ICONE ===
+De dois cliques em Criar-Atalho.bat. Ele cria o atalho "INVICTO" (com o
+icone do app) na Area de Trabalho, que abre o app em janela propria no
+Microsoft Edge. Nao apague esta pasta.
+
+=== GERAR O .EXE (jeito facil) ===
+
+1) Extraia o zip
+   Botao direito em invicto-app.zip > "Extrair tudo".
+   Deixe a pasta num lugar simples, ex.: C:\INVICTO
+   (nao rode de dentro do zip).
+
+2) Instale o Node.js (so uma vez)
+   https://nodejs.org  >  baixe a versao "LTS"  >  Next, Next, Finish.
+
+3) Clique com o BOTAO DIREITO em  Gerar-EXE.bat
+   e escolha "Executar como administrador".
+   Ele instala tudo e cria o .exe sozinho. Aguarde alguns minutos
+   (precisa de internet). No fim a pasta "dist" abre sozinha.
+
+4) Instale
+   Na pasta "dist" aparece o instalador  INVICTO Setup 1.0.0.exe.
+   De dois cliques: ele instala em segundos (sem pedir senha), cria o
+   atalho na Area de Trabalho e abre o INVICTO.
+
+=== GERAR O .EXE (jeito manual, se preferir) ===
+   Abra a pasta, clique na barra de endereco, digite  cmd  e Enter.
+   npm install      (instala)
+   npm start        (testa - opcional)
+   npm run dist     (gera o instalador na pasta dist)
+   npm run dist:portable  (opcional: gera um .exe portatil, sem instalar)
+
+Problemas comuns
+ - "Windows protegeu o computador": clique em "Mais informacoes" >
+   "Executar assim mesmo" (o arquivo nao tem assinatura digital paga).
+ - Erro de "symbolic link": rode como Administrador (passo 3).
+ - "npm nao e reconhecido": reinicie o computador apos instalar o Node.js.
+
+=== SEGUNDO PLANO E INICIO COM O WINDOWS ===
+ - Na primeira vez que abre, o INVICTO se liga sozinho ao inicio do
+   Windows: ele sobe escondido na bandeja (perto do relogio) e abre
+   instantaneamente quando voce clica no icone.
+ - Fechar a janela (X) NAO encerra o programa: ele continua na bandeja
+   para os lembretes tocarem (3 bipes + notificacao do Windows).
+ - Para encerrar de verdade: clique com o botao direito no icone da
+   bandeja > Sair.
+ - Para desligar o inicio automatico: paleta (tema) > "Iniciar com o
+   Windows e rodar em segundo plano", ou o mesmo item no menu da bandeja.
+ - Se o icone nao aparecer na bandeja, clique na setinha ^ perto do relogio.
+
+=== ICONE ===
+icon.png (janela) e icon.ico (arquivo .exe) vem da imagem do INVICTO.
+Para trocar, substitua os dois arquivos (o .ico precisa ter pelo menos
+256x256) e gere o .exe de novo.
+
+=== ONDE FICAM SEUS DADOS ===
+O app salva sozinho, a cada alteracao, em:
+   Documentos\INVICTO\treino-dados.json
+e guarda uma copia por dia (ultimos 30 dias) em:
+   Documentos\INVICTO\backups\
+Se voce ja usou a versao antiga, os dados de
+Documentos\Treino de Calistenia\ sao aproveitados automaticamente.
+Dentro do app (botao da paleta) ha o botao "Abrir pasta dos dados".
+
+=== OPCAO RAPIDA SEM .EXE ===
+De dois cliques em Abrir-INVICTO.bat (abre no Microsoft Edge como app).
+Nesse modo os dados ficam so no navegador.
+
+=== LEVAR SEUS DADOS DO NAVEGADOR PARA O .EXE ===
+ 1. No app do navegador: botao da paleta > "Gerar backup" e copie o texto.
+ 2. No .exe: botao da paleta > cole na caixa > "Importar".

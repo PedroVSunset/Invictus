@@ -1,0 +1,38 @@
+{
+  "name": "invicto",
+  "version": "1.1.0",
+  "description": "INVICTO Performance System com módulo Social/Firebase",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "local.invicto.app",
+    "productName": "INVICTO",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "social.js",
+      "icon.png",
+      "icon.ico"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

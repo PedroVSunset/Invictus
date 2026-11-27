@@ -1,0 +1,8 @@
+{
+  "firestore": { "rules": "firestore.rules" },
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", "firestore.rules", "README.md", "LEIA-ME.txt", "package.json", "package-lock.json", "main.js", "preload.js", "*.bat", ".git/**", "node_modules/**"],
+    "headers": [{"source":"**","headers":[{"key":"X-Content-Type-Options","value":"nosniff"}]}]
+  }
+}
