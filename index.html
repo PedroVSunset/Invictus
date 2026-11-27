@@ -692,7 +692,14 @@ button.nx2-ic[data-a]{cursor:pointer;outline:2px dashed color-mix(in srgb,var(--
 @media (max-width:700px){.lay-invicto #timer .in .row{flex-wrap:wrap}}
 
 /* INVICTO SOCIAL */
-#v12{max-width:900px;margin:0 auto;padding-bottom:130px}
+#v12{max-width:1000px;width:100%;margin:0 auto;padding:0 4px 130px;box-sizing:border-box}
+#v12 .social-card{box-sizing:border-box}
+#v12 .social-head h1{font-size:clamp(22px,3vw,30px);line-height:1.2}
+#v12 .social-head .social-muted{margin-top:4px}
+#v12 > .social-card{margin:0 0 12px}
+#v12 .social-form input,#v12 .social-form select,#v12 .social-form textarea{box-sizing:border-box;min-width:0}
+#v12 .social-tabs button{white-space:nowrap}
+@media(max-width:600px){#v12{padding-left:0;padding-right:0}#v12 .social-head{gap:8px}#v12 .social-tabs{gap:5px}#v12 .social-tabs button{padding:7px 9px;font-size:12px}}
 .social-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:6px 0 14px}
 .social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .social-card{background:var(--card);border:1px solid var(--bd);border-radius:15px;padding:14px;min-width:0}

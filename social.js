@@ -3,8 +3,16 @@
   'use strict';
   const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const STORE='invicto-social-v1', CFG='invicto-firebase-config-v1';
-  const DEFAULT_FIREBASE_CONFIG={apiKey:'AIzaSyAo3FG7TozVx4XQkoUcU9SevRuL0xLPJ7o',authDomain:'invictus-28de9.firebaseapp.com',projectId:'invictus-28de9',storageBucket:'invictus-28de9.firebasestorage.app',messagingSenderId:'1035993739347',appId:'1:1035993739347:web:7761bccff517743649d6a6',measurementId:'G-7K53CEEWJ0'};
-  if(!localStorage.getItem(CFG))localStorage.setItem(CFG,JSON.stringify(DEFAULT_FIREBASE_CONFIG));
+  // Configuração Firebase do projeto INVICTO (fallback automático).
+  const DEFAULT_FIREBASE_CONFIG={
+    apiKey:'AIzaSyAo3FG7TozVx4XQkoUcU9SevRuL0xLPJ7o',
+    authDomain:'invictus-28de9.firebaseapp.com',
+    projectId:'invictus-28de9',
+    storageBucket:'invictus-28de9.firebasestorage.app',
+    messagingSenderId:'1035993739347',
+    appId:'1:1035993739347:web:7761bccff517743649d6a6',
+    measurementId:'G-7K53CEEWJ0'
+  };
   let db=null,auth=null,user=null,online=false,view='overview',cache={friends:[],requests:[],challenges:[],guilds:[],feed:[],rank:[]};
   const readLocal=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch{return {}}};
   const writeLocal=o=>localStorage.setItem(STORE,JSON.stringify(o));
@@ -12,12 +20,12 @@
   function level(){try{return typeof lvl==='function'?lvl(xp()).l:1}catch{return 1}}
   function profile(){let l=readLocal();return l.profile||{name:(S.hero&&S.hero.n)||'Guerreiro',username:'',avatar:'🛡️',xp:xp(),level:level(),bio:'Em evolução constante.'}}
   function toastS(t){if(window.toast)toast(t);else alert(t)}
-  function initFirebase(){let cfg;try{cfg=JSON.parse(localStorage.getItem(CFG)||'null')}catch{};if(!cfg||!window.firebase)return false;try{if(!firebase.apps.length)firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();online=true;auth.onAuthStateChanged(async u=>{user=u;await socialRender();if(u)syncProfile()});return true}catch(e){online=false;return false}}
+  function initFirebase(){let cfg;try{cfg=JSON.parse(localStorage.getItem(CFG)||'null')}catch{};cfg=cfg||DEFAULT_FIREBASE_CONFIG;if(!window.firebase)return false;try{if(!firebase.apps.length)firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();online=true;auth.onAuthStateChanged(async u=>{user=u;await socialRender();if(u)syncProfile()});return true}catch(e){console.error('Firebase initialization:',e);online=false;return false}}
   function authBox(){if(!online)return `<div class="social-alert">Firebase ainda não configurado. O modo demonstração funciona localmente. Configure seu projeto Firebase para habilitar contas, sincronização e multiplayer.</div>`;
     if(!user)return `<div class="social-card"><h3>🔐 Entrar no INVICTO Social</h3><div class="social-form"><input id="soc-email" type="email" placeholder="E-mail"><input id="soc-pass" type="password" placeholder="Senha (mínimo 6 caracteres)"><div class="row"><button class="btn" data-soc="login">Entrar</button><button class="btn ghost" data-soc="signup">Criar conta</button></div><button class="btn ghost" data-soc="google">Continuar com Google</button><div class="social-muted">No Electron, login por e-mail costuma ser o caminho mais compatível. O login Google funciona melhor em hospedagem web configurada no Firebase.</div></div></div>`;
     return `<div class="social-card"><div class="social-user"><div class="social-avatar">${esc((profile().avatar)||'🛡️')}</div><div><b>${esc(user.displayName||profile().name||user.email)}</b><div class="social-muted">${esc(user.email||'Conta conectada')} · ${user.uid.slice(0,8)}</div></div><button class="btn ghost" data-soc="logout">Sair</button></div></div>`}
   function socialRender(){const root=$('v12');if(!root)return;let p=profile();let demo=!online||!user;
-    root.innerHTML=`<div class="social-head"><div><h1 style="margin:0">🤝 INVICTO Social</h1><div class="social-muted">Amigos, rivalidades, desafios e guildas</div></div><button class="btn ghost" data-soc="config">⚙ Firebase</button></div>${authBox()}<div class="social-tabs">${[['overview','🏠 Visão geral'],['friends','👥 Amigos'],['rank','🏆 Ranking'],['challenges','🎯 Desafios'],['duels','⚔️ Duelos'],['guilds','🛡️ Guildas'],['feed','📣 Feed'],['profile','👤 Perfil']].map(([k,t])=>`<button class="${view===k?'on':''}" data-sview="${k}">${t}</button>`).join('')}</div>${demo?'<div class="social-alert">Modo demonstração/local. Seus dados de demonstração ficam neste dispositivo e não são compartilhados. Para multiplayer real, configure o Firebase e faça login.</div>':''}<div id="social-content"></div>`;
+    root.innerHTML=`<div class="social-head"><div><h1 style="margin:0">INVICTO Social</h1><div class="social-muted">Amigos, rivalidades, desafios e guildas</div></div><button class="btn ghost" data-soc="config">Firebase</button></div>${authBox()}<div class="social-tabs">${[['overview','🏠 Visão geral'],['friends','👥 Amigos'],['rank','🏆 Ranking'],['challenges','🎯 Desafios'],['duels','⚔️ Duelos'],['guilds','🛡️ Guildas'],['feed','📣 Feed'],['profile','👤 Perfil']].map(([k,t])=>`<button class="${view===k?'on':''}" data-sview="${k}">${t}</button>`).join('')}</div>${demo?'<div class="social-alert">Modo demonstração/local. Seus dados de demonstração ficam neste dispositivo e não são compartilhados. Para multiplayer real, configure o Firebase e faça login.</div>':''}<div id="social-content"></div>`;
     renderView();
   }
   function renderView(){const c=$('social-content');if(!c)return;const p=profile();const friends=cache.friends;let html='';
