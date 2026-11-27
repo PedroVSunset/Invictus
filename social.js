@@ -3,6 +3,8 @@
   'use strict';
   const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const STORE='invicto-social-v1', CFG='invicto-firebase-config-v1';
+  const DEFAULT_FIREBASE_CONFIG={apiKey:'AIzaSyAo3FG7TozVx4XQkoUcU9SevRuL0xLPJ7o',authDomain:'invictus-28de9.firebaseapp.com',projectId:'invictus-28de9',storageBucket:'invictus-28de9.firebasestorage.app',messagingSenderId:'1035993739347',appId:'1:1035993739347:web:7761bccff517743649d6a6',measurementId:'G-7K53CEEWJ0'};
+  if(!localStorage.getItem(CFG))localStorage.setItem(CFG,JSON.stringify(DEFAULT_FIREBASE_CONFIG));
   let db=null,auth=null,user=null,online=false,view='overview',cache={friends:[],requests:[],challenges:[],guilds:[],feed:[],rank:[]};
   const readLocal=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch{return {}}};
   const writeLocal=o=>localStorage.setItem(STORE,JSON.stringify(o));
