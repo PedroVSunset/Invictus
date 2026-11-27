@@ -2726,6 +2726,14 @@ $("v9").onclick=function(e){
   if(d.ds){
     var td=iso(new Date());cur=td;$("date").value=td;
     if(d.ds==="rot"){rsel=(new Date()).getDay();tab(4);return}
+    if(d.ds==="free"){
+      try {
+        if(!window.__invictusFreeAudio) window.__invictusFreeAudio = new Audio("testemp3.mp3");
+        window.__invictusFreeAudio.pause();
+        window.__invictusFreeAudio.currentTime = 0;
+        window.__invictusFreeAudio.play().catch(function(err){console.warn("Áudio de treino livre:",err);});
+      } catch(err) { console.warn("Não foi possível reproduzir o áudio:",err); }
+    }
     if(d.ds==="start"&&!(S.days[td]||[]).length)loadRoutine(td);
     if((d.ds==="start"||d.ds==="free")&&!S.wk)wtAct("start");
     save();tab(1);
