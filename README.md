@@ -20,6 +20,15 @@ Aplicativo de treino, hábitos, organização, XP e gamificação. Esta versão 
 3. Execute `npm install`.
 4. Execute `npm start`.
 
+### Gerar o instalador pelo PowerShell
+Com Node.js LTS instalado, abra o PowerShell na pasta do projeto e execute:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Gerar-Instalador.ps1
+```
+
+O script instala as dependências, gera o instalador `.exe` e abre a pasta `dist`. Não é necessário executar como administrador. Para apenas compilar manualmente, use `npm install` e depois `npm run dist`.
+
 ## Publicar no GitHub
 - Suba os arquivos do projeto para um repositório GitHub.
 - **Não coloque chaves privadas, service accounts ou arquivos de credenciais no repositório.** O `firebaseConfig` de uma aplicação web identifica o projeto, mas a segurança real depende das Rules e da configuração de autenticação.
@@ -67,3 +76,4 @@ Copie os valores reais do Console. Não use o exemplo abaixo como configuração
 - `npm start` — executar app
 - `npm run dist` — instalador Windows
 - `npm run dist:portable` — executável portátil
+- `Gerar-Instalador.ps1` — instalar dependências e gerar o instalador Windows pelo PowerShell
